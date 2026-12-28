@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DartGlow • LED studio</title>
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><svg viewBox="0 0 38 38" width="34" height="34" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1 1h30v6h6v24h-6v6H1zm8 7v22h16v-5h5V13h-5V8zm6 6h8v10h-8z"/></svg>DartGlow</div>
+  <div class="pill" id="badge">Preview only</div>
+  <button id="setup">Connect WLED</button>
+</div></header>
+<main class="wrap">
+  <div class="heading"><h1>Score panels</h1><button class="plain" id="source">Link Autodarts</button></div>
+  <section class="stage">
+    <div class="twins">
+      <div class="panel"><canvas width="320" height="320" id="left" aria-label="Left panel"></canvas><div class="player">Player 1</div></div>
+      <div class="middle"><svg viewBox="0 0 64 64" width="54" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="32" cy="32" r="28"/><circle cx="32" cy="32" r="20"/><circle cx="32" cy="32" r="7"/><path d="M32 4v8M32 52v8M4 32h8M52 32h8M12 12l6 6m28 28 6 6M12 52l6-6m28-28 6-6"/></g><circle cx="32" cy="32" r="3" fill="#f4bc4a"/></svg><span>X01</span></div>
+      <div class="panel"><canvas width="320" height="320" id="right" aria-label="Right panel"></canvas><div class="player">Player 2</div></div>
+    </div>
+    <div class="foot"><span id="status" aria-live="polite">Demo scores</span><span id="effect">Waiting for throw</span><button id="reset" class="plain">Show scores</button></div>
+  </section>
+  <div id="message" role="status" hidden></div>
+  <div class="heading"><h2>Throw effects</h2><label class="duration">Play for <select id="duration"><option>1 s</option><option selected>2 s</option><option>3 s</option><option>5 s</option><option>8 s</option></select></label></div>
+  <div id="rules"></div>
+  <footer>Click ▶ to try an effect. Use GIF to import an animation for that throw.<br>Keep this tab open during a match. Stop output before closing it.</footer>
+</main>
+<dialog id="dialog">
+  <form method="dialog"><button class="plain close" aria-label="Close">✕</button></form>
+  <h2>Connect WLED</h2>
+  <p>Use standard WLED on your local network. Pause any other apps controlling these panels first.</p>
+  <fieldset id="settings">
+    <label>Panel setup<select id="mode"><option value="one">One controller • 512 LEDs</option><option value="two">Two controllers • 256 each</option></select></label>
+    <label>Controller IP<input id="host" placeholder="192.168.1.42" autocomplete="off"></label>
+    <label id="second" hidden>Second controller IP<input id="host2" placeholder="192.168.1.43" autocomplete="off"></label>
+    <label class="check"><input type="checkbox" id="swap"> Swap left and right</label>
+    <label class="check"><input type="checkbox" id="snake"> Zigzag rows on 1D strips</label>
+    <label>Brightness <output id="level">12%</output><input type="range" min="1" max="35" value="12" id="brightness"></label>
+  </fieldset>
+  <p id="result" role="status">Check reads device details only. Start output sends the scores and effects shown here.</p>
+  <div class="actions"><button class="plain" id="check">Check connection</button><button id="start" disabled>Start output</button></div>
+</dialog>
+<script src="score.js"></script><script src="art.js"></script><script src="wled.js"></script><script src="gif.js"></script><script src="studio.js"></script>
+</body>
+</html>

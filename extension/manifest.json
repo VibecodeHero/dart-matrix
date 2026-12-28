@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "DartGlow • WLED for Autodarts",
+  "version": "0.1.0",
+  "minimum_chrome_version": "110",
+  "description": "Two X01 score panels, custom GIFs and reactive pixel art for standard WLED. Local preview included.",
+  "action": {"default_title":"Open DartGlow"},
+  "background": {"service_worker":"background.js"},
+  "optional_host_permissions": ["http://*/*"],
+  "content_scripts": [{
+    "matches": ["https://play.autodarts.com/*","https://play.autodarts.io/*","https://app.autodarts.com/*","https://app.autodarts.io/*"],
+    "js": ["score.js","watch.js"]
+  }]
+}
