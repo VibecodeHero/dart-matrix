@@ -3,29 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090f22">
 <title>DartGlow • LED studio</title>
 <link rel="stylesheet" href="studio.css">
 </head>
 <body>
+<div id="sky" aria-hidden="true"></div><div id="veil" aria-hidden="true"></div>
 <header><div class="wrap bar">
-  <div class="brand"><svg viewBox="0 0 38 38" width="34" height="34" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1 1h30v6h6v24h-6v6H1zm8 7v22h16v-5h5V13h-5V8zm6 6h8v10h-8z"/></svg>DartGlow</div>
+  <div class="brand"><svg viewBox="0 0 40 36" fill="currentColor" aria-hidden="true"><path d="M1 4h39L18 34l4-16L36 6 17 17zM4 16l12 4-2 10z"/></svg>FLIGHT <span>DartGlow</span></div>
   <div class="pill" id="badge">Preview only</div>
   <button id="setup">Connect WLED</button>
 </div></header>
 <main class="wrap">
-  <div class="heading"><h1>Score panels</h1><button class="plain" id="source">Link Autodarts</button></div>
+  <div class="heading"><div><div class="tag">DartGlow &nbsp; / &nbsp; WLED Studio</div><h1>Score <span>panels</span></h1></div><button class="plain" id="source">Link Autodarts</button></div>
   <section class="stage">
     <div class="twins">
       <div class="panel"><canvas width="320" height="320" id="left" aria-label="Left panel"></canvas><div class="player">Player 1</div></div>
-      <div class="middle"><svg viewBox="0 0 64 64" width="54" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="32" cy="32" r="28"/><circle cx="32" cy="32" r="20"/><circle cx="32" cy="32" r="7"/><path d="M32 4v8M32 52v8M4 32h8M52 32h8M12 12l6 6m28 28 6 6M12 52l6-6m28-28 6-6"/></g><circle cx="32" cy="32" r="3" fill="#f4bc4a"/></svg><span>X01</span></div>
+      <div class="middle"><svg viewBox="0 0 64 64" width="54" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="32" cy="32" r="28"/><circle cx="32" cy="32" r="20"/><circle cx="32" cy="32" r="7"/><path d="M32 4v8M32 52v8M4 32h8M52 32h8M12 12l6 6m28 28 6 6M12 52l6-6m28-28 6-6"/></g><circle cx="32" cy="32" r="3" fill="var(--lime)"/></svg><span>X01</span></div>
       <div class="panel"><canvas width="320" height="320" id="right" aria-label="Right panel"></canvas><div class="player">Player 2</div></div>
     </div>
     <div class="foot"><span id="status" aria-live="polite">Demo scores</span><span id="effect">Waiting for throw</span><button id="reset" class="plain">Show scores</button></div>
   </section>
   <div id="message" role="status" hidden></div>
-  <div class="heading"><h2>Throw effects</h2><label class="duration">Play for <select id="duration"><option>1 s</option><option selected>2 s</option><option>3 s</option><option>5 s</option><option>8 s</option></select></label></div>
+  <div class="heading"><h2>Throw <span>effects</span></h2><label class="duration">Play for <select id="duration"><option>1 s</option><option selected>2 s</option><option>3 s</option><option>5 s</option><option>8 s</option></select></label></div>
   <div id="rules"></div>
-  <footer>Click ▶ to try an effect. Use GIF to import an animation for that throw.<br>Keep this tab open during a match. Stop output before closing it.</footer>
+  <footer>Select ▶ to preview an effect or GIF to import an animation.<br>Keep this tab open during a match. Stop output before closing it.</footer>
 </main>
 <dialog id="dialog">
   <form method="dialog"><button class="plain close" aria-label="Close">✕</button></form>

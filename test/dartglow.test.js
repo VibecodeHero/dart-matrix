@@ -112,3 +112,17 @@ test('extension manifest, page bindings and script paths are consistent',()=>{
  const files=[...m.content_scripts[0].js,m.background.service_worker,...Array.from(html.matchAll(/src="([^"]+)"/g),s=>s[1])];
  for(const f of files)assert.ok(fs.existsSync('extension/'+f),f);
 });
+
+test('FLIGHT studio fonts are bundled offline and panel colours match player markers',()=>{
+ const fs=require('node:fs');
+ const css=fs.readFileSync('extension/studio.css','utf8');
+ for(const [,url] of css.matchAll(/url\(([^)]+)\)/g)){
+   assert.ok(url.startsWith('fonts/'));
+   assert.equal(fs.readFileSync('extension/'+url).subarray(0,4).toString(),'wOF2');
+ }
+ for(const font of ['barlow-condensed','dm-sans'])assert.ok(fs.existsSync('extension/fonts/'+font+'-LICENSE.txt'));
+ for(const [i,colour] of Art.colours.entries()){
+   assert.ok(css.includes('--p'+(i+1)+':#'+colour.toLowerCase()));
+   assert.ok(Art.render(501,i).includes(colour));
+ }
+});

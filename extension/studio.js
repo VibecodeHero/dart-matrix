@@ -12,7 +12,7 @@ function draw(canvas,pixels) {
   ctx.clearRect(0,0,canvas.width,canvas.height);
   for(let i=0;i<256;i++){
     const c=pixels[i], x=(i%16+.5)*size,y=(Math.floor(i/16)+.5)*size;
-    ctx.fillStyle=c==='000000'?'#1c1e24':'#'+c;
+    ctx.fillStyle=c==='000000'?'#1b2641':'#'+c;
     ctx.beginPath();ctx.arc(x,y,size*.365,0,2*Math.PI);ctx.fill();
     if(c!=='000000' && size>10) {
       const g=ctx.createRadialGradient(x,y,0,x,y,size*1.06);

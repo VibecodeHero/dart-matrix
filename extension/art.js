@@ -1,6 +1,6 @@
 // Each effect returns exactly 256 RGB hex strings. Time is elapsed milliseconds.
 const Art = (() => {
-  const colours=['68FFA3','FF60B1'];
+  const colours=['CCFF51','62E3FF'];
   const glyphs = [
     '6999996','2622227','691248F','E16119E','1359F11',
     'F88E19E','688E996','F112244','6996996','6997116'
